@@ -24,7 +24,7 @@ const PageNotFound = () => {
         <div className="flex flex-col items-center gap-4 md:flex-row md:gap-6">
           <Link
             to="/tela-principal"
-            className="inline-flex items-center justify-center rounded-xl bg-accent px-6 py-3 text-base font-bold text-pri shadow-[0px_6px_0px_0px_#740510] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] md:text-lg"
+            className="inline-flex items-center justify-center rounded-xl bg-accent px-6 py-3 text-base font-bold text-white shadow-[0px_6px_0px_0px_#740510] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] md:text-lg"
           >
             Voltar para a tela principal
           </Link>

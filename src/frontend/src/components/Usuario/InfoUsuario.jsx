@@ -24,7 +24,7 @@ function InfoUsuario({ collapsed, setCollapsed }) {
             <div className="flex z-10 min-h-screen w-full bg-login bg-cover bg-center justify-center items-stretch overflow-x-hidden overflow-y-auto">
                 <SideBar collapsed={collapsed} setCollapsed={setCollapsed} />
                 <main
-                    className={`w-full min-w-0 min-h-screen px-4 sm:px-6 lg:px-10 py-8 transition-all duration-300 ${!collapsed ? "ml-16 sm:ml-20" : "ml-0"
+                    className={`w-full min-w-0 min-h-screen px-4 sm:px-6 lg:px-10 pt-6 pb-24 md:py-8 transition-all duration-300 ${!collapsed ? "md:ml-20" : "md:ml-0"
                         }`}
                 >
                     <div className="flex items-center gap-4 mb-8">
@@ -142,7 +142,7 @@ function InfoUsuario({ collapsed, setCollapsed }) {
                     >
                         <div className="flex flex-row gap-5">
 
-                            <div className="flex items-center justify-center w-12 h-12 shrink-0 rounded-xl bg-accent transition-all duration-300 group-hover:opacity-50">
+                            <div className="flex items-center justify-center w-12 h-12 shrink-0 rounded-xl bg-accent text-white transition-all duration-300 group-hover:opacity-50">
                                 <Settings className="w-7 h-7 transition-transform duration-300 group-hover:rotate-90" />
                             </div>
                             <div className="flex flex-col flex-1">

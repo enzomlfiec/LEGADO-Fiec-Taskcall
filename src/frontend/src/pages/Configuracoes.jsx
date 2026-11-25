@@ -77,9 +77,9 @@ function Configuracoes({
     const texto = fontSize === "small" ? "text-xs sm:text-sm" : fontSize === "large" ? "text-base sm:text-lg" : "text-sm sm:text-base";
 
     return (
-        <div className="flex z-10 min-h-screen w-screen flex-col bg-login bg-cover bg-center justify-center items-center overflow-x-hidden overflow-y-auto">
+        <div className="flex z-10 min-h-screen w-full flex-col bg-login bg-cover bg-center justify-center items-center overflow-x-hidden overflow-y-auto">
             <SideBar collapsed={collapsed} setCollapsed={setCollapsed} />
-            <main className={`flex flex-col justify-center w-full min-w-0 min-h-screen sm:px-18 lg:px-30 py-8 transition-all duration-300 ${!collapsed ? "ml-16 sm:ml-20" : "ml-0"}`}>
+            <main className={`flex flex-col justify-center w-full min-w-0 min-h-screen px-4 sm:px-12 lg:px-24 pt-6 pb-24 md:py-8 transition-all duration-300 ${!collapsed ? "md:ml-20" : "md:ml-0"}`}>
 
                 <div className="flex flex-col mb-8 pl-4 gap-2">
                     <div className="flex flex-row gap-3">
@@ -114,7 +114,7 @@ function Configuracoes({
                                                 role="radio"
                                                 aria-checked={selecionado}
                                                 onClick={() => alterarTema(tema.value)}
-                                                className={`flex cursor-pointer items-center gap-2 rounded-xl px-4 py-3 font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selecionado ? "bg-accent text-pri" : "bg-fundo-razo text-sec hover:text-pri"}`}
+                                                className={`flex cursor-pointer items-center gap-2 rounded-xl px-4 py-3 font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selecionado ? "bg-accent text-white" : "bg-fundo-razo text-sec hover:text-pri"}`}
                                             >
                                                 <span>{tema.label}</span>
                                                 {selecionado && <Check className="h-4 w-4" />}
@@ -217,7 +217,7 @@ function Configuracoes({
                                             type="button"
                                             aria-pressed={fontSize === tamanho.value}
                                             onClick={() => alterarPreferencia("fontSize", tamanho.value, setFontSize)}
-                                            className={`rounded-xl px-2 py-3 cursor-pointer font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${fontSize === tamanho.value ? "bg-accent text-pri" : "bg-fundo-razo text-sec hover:text-pri"}`}
+                                            className={`rounded-xl px-2 py-3 cursor-pointer font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${fontSize === tamanho.value ? "bg-accent text-white" : "bg-fundo-razo text-sec hover:text-pri"}`}
                                         >
                                             {tamanho.label}
                                         </button>
