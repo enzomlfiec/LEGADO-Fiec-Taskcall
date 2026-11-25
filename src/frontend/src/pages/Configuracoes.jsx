@@ -16,15 +16,33 @@ import { Link } from "react-router-dom";
 import SideBar from "../components/SideBar";
 import ELSD from "../assets/scripts/ELSD";
 
-function Configuracoes({ collapsed, setCollapsed, corTema: propCorTema, setCorTema: propSetCorTema }) {
+function Configuracoes({
+    collapsed,
+    setCollapsed,
+    corTema: propCorTema,
+    setCorTema: propSetCorTema,
+    simpleAnims: propSimpleAnims,
+    setSimpleAnims: propSetSimpleAnims,
+    fontSize: propFontSize,
+    setFontSize: propSetFontSize,
+}) {
     const [corTemaLocal, setCorTemaLocal] = React.useState(() => ELSD.read("corTema", "system"));
     const corTema = propCorTema !== undefined ? propCorTema : corTemaLocal;
     const setCorTema = propSetCorTema || setCorTemaLocal;
 
     const [notificacoes, setNotificacoes] = React.useState(() => ELSD.read("notifications", true));
     const [symbolStatus, setSymbolStatus] = React.useState(() => ELSD.read("symbolStatus", true));
-    const [simpleAnims, setSimpleAnims] = React.useState(() => ELSD.read("simpleAnims", false));
-    const [fontSize, setFontSize] = React.useState(() => ELSD.read("fontSize", "default"));
+    const [simpleAnimsLocal, setSimpleAnimsLocal] = React.useState(() => {
+        const val = ELSD.read("simpleAnims", false);
+        return val === true || val === "true";
+    });
+    const simpleAnims = propSimpleAnims !== undefined ? propSimpleAnims : simpleAnimsLocal;
+    const setSimpleAnims = propSetSimpleAnims || setSimpleAnimsLocal;
+
+    const [fontSizeLocal, setFontSizeLocal] = React.useState(() => ELSD.read("fontSize", "default"));
+    const fontSize = propFontSize !== undefined ? propFontSize : fontSizeLocal;
+    const setFontSize = propSetFontSize || setFontSizeLocal;
+
     const [isConected, setIsConected] = React.useState(false);
 
     const ultimaAtualizacao = new Date().toLocaleDateString("pt-BR");
@@ -85,7 +103,7 @@ function Configuracoes({ collapsed, setCollapsed, corTema: propCorTema, setCorTe
                                     <span className="font-semibold text-pri">Tema</span>
                                 </div>
 
-                                <div className="flex flex-wrap gap-3">
+                                <div role="radiogroup" aria-label="Opções de tema" className="flex flex-wrap gap-3">
                                     {temas.map((tema) => {
                                         const selecionado = corTema === tema.value;
 
@@ -96,7 +114,7 @@ function Configuracoes({ collapsed, setCollapsed, corTema: propCorTema, setCorTe
                                                 role="radio"
                                                 aria-checked={selecionado}
                                                 onClick={() => alterarTema(tema.value)}
-                                                className={`flex cursor-pointer items-center gap-2 rounded-xl px-4 py-3 font-semibold transition-all duration-200 ${selecionado ? "bg-accent text-pri" : "bg-fundo-razo text-sec hover:text-pri"}`}
+                                                className={`flex cursor-pointer items-center gap-2 rounded-xl px-4 py-3 font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selecionado ? "bg-accent text-pri" : "bg-fundo-razo text-sec hover:text-pri"}`}
                                             >
                                                 <span>{tema.label}</span>
                                                 {selecionado && <Check className="h-4 w-4" />}
@@ -112,22 +130,23 @@ function Configuracoes({ collapsed, setCollapsed, corTema: propCorTema, setCorTe
                                     <div className="flex items-center gap-3">
                                         <Bell className="h-5 w-5 text-sec" />
                                         <div>
-                                            <p className="font-semibold text-pri">Notificações</p>
+                                            <label htmlFor="cfg-notificacoes" className="cursor-pointer font-semibold text-pri">Notificações</label>
                                             <p className="text-xs text-sec">Receber notificações do sistema.</p>
                                         </div>
                                     </div>
 
                                     <input
+                                        id="cfg-notificacoes"
                                         type="checkbox"
                                         checked={notificacoes}
                                         onChange={alterarNotificacoes}
-                                        className="h-5 w-5 cursor-pointer checkbox rounded border-2 border-borda/60 bg-fundo-razo text-accent focus:ring-0"
+                                        className="h-5 w-5 cursor-pointer checkbox rounded border-2 border-borda/60 bg-fundo-razo text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                                     />
                                 </div>
 
                                 <Link
                                     to="/usuario"
-                                    className="group mt-2 flex items-center justify-between gap-4 rounded-xl bg-fundo-razo p-4 text-pri transition-all duration-300 hover:brightness-125"
+                                    className="group mt-2 flex items-center justify-between gap-4 rounded-xl bg-fundo-razo p-4 text-pri transition-all duration-300 hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                                 >
                                     <div className="flex items-center gap-3">
                                         <UserRound className="h-6 w-6 text-sec" />
@@ -153,16 +172,17 @@ function Configuracoes({ collapsed, setCollapsed, corTema: propCorTema, setCorTe
                                 <div className="flex items-center gap-3">
                                     <CircleDashedCheck className="h-5 w-5 shrink-0 text-sec" />
                                     <div>
-                                        <p className="font-semibold text-pri">Símbolos nos status</p>
+                                        <label htmlFor="cfg-simbolos" className="cursor-pointer font-semibold text-pri">Símbolos nos status</label>
                                         <p className="text-xs text-sec">Exibe símbolos junto aos status dos chamados.</p>
                                     </div>
                                 </div>
 
                                 <input
+                                    id="cfg-simbolos"
                                     type="checkbox"
                                     checked={symbolStatus}
                                     onChange={() => alterarPreferencia("symbolStatus", !symbolStatus, setSymbolStatus)}
-                                    className="h-5 w-5 cursor-pointer checkbox  rounded border-2 border-borda/60 bg-fundo-razo text-accent focus:ring-0"
+                                    className="h-5 w-5 cursor-pointer checkbox  rounded border-2 border-borda/60 bg-fundo-razo text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                                 />
                             </div>
 
@@ -170,16 +190,17 @@ function Configuracoes({ collapsed, setCollapsed, corTema: propCorTema, setCorTe
                                 <div className="flex items-center gap-3">
                                     <Sparkles className="h-5 w-5 shrink-0 text-sec" />
                                     <div>
-                                        <p className="font-semibold text-pri">Reduzir animações</p>
-                                        <p className="text-xs text-sec">A configuração fica salva, mas não altera a interface.</p>
+                                        <label htmlFor="cfg-animacoes" className="cursor-pointer font-semibold text-pri">Reduzir animações</label>
+                                        <p className="text-xs text-sec">Reduz ou desativa animações e transições visuais na interface.</p>
                                     </div>
                                 </div>
 
                                 <input
+                                    id="cfg-animacoes"
                                     type="checkbox"
                                     checked={simpleAnims}
                                     onChange={() => alterarPreferencia("simpleAnims", !simpleAnims, setSimpleAnims)}
-                                    className="h-5 w-5 cursor-pointer checkbox  rounded border-2 border-borda/60 bg-fundo-razo text-accent focus:ring-0"
+                                    className="h-5 w-5 cursor-pointer checkbox  rounded border-2 border-borda/60 bg-fundo-razo text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                                 />
                             </div>
 
@@ -189,14 +210,14 @@ function Configuracoes({ collapsed, setCollapsed, corTema: propCorTema, setCorTe
                                     <span className="font-semibold text-pri">Tamanho da fonte</span>
                                 </div>
 
-                                <div className="grid grid-cols-3 gap-2">
+                                <div role="group" aria-label="Opções de tamanho da fonte" className="grid grid-cols-3 gap-2">
                                     {tamanhosFonte.map((tamanho) => (
                                         <button
                                             key={tamanho.value}
                                             type="button"
                                             aria-pressed={fontSize === tamanho.value}
                                             onClick={() => alterarPreferencia("fontSize", tamanho.value, setFontSize)}
-                                            className={`rounded-xl px-2 py-3 cursor-pointer font-semibold transition-all duration-200 ${fontSize === tamanho.value ? "bg-accent text-pri" : "bg-fundo-razo text-sec hover:text-pri"}`}
+                                            className={`rounded-xl px-2 py-3 cursor-pointer font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${fontSize === tamanho.value ? "bg-accent text-pri" : "bg-fundo-razo text-sec hover:text-pri"}`}
                                         >
                                             {tamanho.label}
                                         </button>

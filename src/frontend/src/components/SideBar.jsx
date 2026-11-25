@@ -25,7 +25,12 @@ function SideBar({ collapsed, setCollapsed }) {
 
           <div className="w-8 sm:w-15 h-0.5 bg-pri opacity-30 rounded"></div>
 
-          <Link to="/tela-principal">
+          <Link
+            to="/tela-principal"
+            aria-label="Tela Principal"
+            aria-current={location.pathname === "/tela-principal" ? "page" : undefined}
+            className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             <img
               className={`w-8 sm:w-10 ${location.pathname === "/tela-principal" ? "opacity-80" : "opacity-30"} hover:opacity-50 transition-opacity sidebar-icon`}
               src={home}
@@ -36,8 +41,14 @@ function SideBar({ collapsed, setCollapsed }) {
 
           <div className="w-8 sm:w-15 h-0.5 bg-pri opacity-30 rounded"></div>
 
-          <Link to="/inbox">
+          <Link
+            to="/inbox"
+            aria-label="Inbox de chamados"
+            aria-current={location.pathname === "/inbox" ? "page" : undefined}
+            className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             <Inbox
+              aria-hidden="true"
               className={`w-8 h-8 sm:w-10 sm:h-10 text-pri ${location.pathname === "/inbox" ? "opacity-80" : "opacity-30"} hover:opacity-50 transition-opacity`}
               title="Inbox"
             />
@@ -62,7 +73,12 @@ function SideBar({ collapsed, setCollapsed }) {
 
           <div className="w-8 sm:w-15 h-0.5 bg-pri opacity-30 rounded"></div>
 
-          <Link to="/configuracoes">
+          <Link
+            to="/configuracoes"
+            aria-label="Configurações"
+            aria-current={location.pathname === "/configuracoes" ? "page" : undefined}
+            className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             <img
               className={`w-8 sm:w-10 ${location.pathname === "/configuracoes" ? "opacity-80" : "opacity-30"} hover:opacity-50 transition-opacity sidebar-icon`}
               src={configuracao}
@@ -73,9 +89,14 @@ function SideBar({ collapsed, setCollapsed }) {
 
           <div className="w-8 sm:w-15 h-0.5 bg-pri opacity-30 rounded"></div>
 
-          <Link to="/usuario">
+          <Link
+            to="/usuario"
+            aria-label="Perfil do Usuário"
+            aria-current={location.pathname === "/usuario" ? "page" : undefined}
+            className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             <img
-              className={`w-8 sm:w-10 ${location.pathname === "/usuario" ? "opcaity-80" : "opacity-30"} hover:opacity-50 rounded-full transition-opacity`}
+              className={`w-8 sm:w-10 ${location.pathname === "/usuario" ? "opacity-80" : "opacity-30"} hover:opacity-50 rounded-full transition-opacity`}
               src={perfil}
               alt="Ícone Usuário"
               title="Usuário"
@@ -85,7 +106,7 @@ function SideBar({ collapsed, setCollapsed }) {
         </div>
       </div>
 
-      <button id="sidebarpull" aria-label={collapsed ? "Abrir menu lateral" : "Fechar menu lateral"} className="relative -left-2.5 hover:left-0 bg-fundo-razo text-borda font-bold select-none pt-4 pb-4 px-1 rounded-br-[100%] rounded-tr-[100%] text-center cursor-pointer hover:bg-borda hover:text-pri transition-all duration-500 z-[-1]"
+      <button id="sidebarpull" aria-label={collapsed ? "Abrir menu lateral" : "Fechar menu lateral"} className="relative -left-2.5 hover:left-0 bg-fundo-razo text-borda font-bold select-none pt-4 pb-4 px-1 rounded-br-[100%] rounded-tr-[100%] text-center cursor-pointer hover:bg-borda hover:text-pri transition-all duration-500 z-[-1] focus-visible:outline-2 focus-visible:outline-accent"
         onClick={() => setCollapsed(!collapsed)} >
         <span className={`${collapsed ? "rotate-180" : "rotate-0"} block transition-all duration-500`} >
           <ChevronLeft className="w-7 h-7 sm:w-8 sm:h-8" />

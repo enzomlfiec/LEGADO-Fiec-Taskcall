@@ -8,6 +8,7 @@ import {
     X,
 } from "lucide-react"
 import React from "react"
+import Swal from "sweetalert2"
 import { Clock4, TriangleAlert, CircleEllipsis, CircleAlert, CircleCheck, } from "lucide-react";
 
 const coresStatus = {
@@ -51,8 +52,37 @@ const ChamadoBullet = ({
         setMostrarChamado(false)
     }
 
+    async function confirmarRecusaChamado() {
+        const resultado = await Swal.fire({
+            title: "Recusar chamado?",
+            text: `Tem certeza de que deseja recusar e remover o chamado #${mockInfo.id} ("${mockInfo.titulo}")? Esta ação não poderá ser desfeita.`,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#D9172A",
+            cancelButtonColor: "#3A385C",
+            confirmButtonText: "Sim, recusar",
+            cancelButtonText: "Cancelar",
+        })
+
+        if (resultado.isConfirmed) {
+            deletarChamado()
+        }
+    }
 
     const [mostrarChamado, setMostrarChamado] = React.useState(false)
+
+    React.useEffect(() => {
+        if (!mostrarChamado) return
+
+        function handleKeyDown(e) {
+            if (e.key === "Escape") {
+                setMostrarChamado(false)
+            }
+        }
+
+        window.addEventListener("keydown", handleKeyDown)
+        return () => window.removeEventListener("keydown", handleKeyDown)
+    }, [mostrarChamado])
 
     const [proxStatusInfo, setProxStatusInfo] = React.useState({
         StatusID: 2,
@@ -188,12 +218,21 @@ const ChamadoBullet = ({
 
                     <span
                         role="checkbox"
+                        tabIndex={0}
+                        aria-checked={checkado}
+                        aria-label={`Selecionar chamado #${mockInfo.id} de ${mockInfo.nome}`}
                         className={
                             checkado
                                 ? "checkboxTrue"
                                 : "checkboxFalse"
                         }
                         onClick={handleCheck}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault()
+                                handleCheck()
+                            }
+                        }}
                     />
 
                     <Bookmark
@@ -207,8 +246,17 @@ const ChamadoBullet = ({
 
 
                 <div
-                    className="flex min-w-0 flex-1 items-center py-2 bg-debug/0"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Abrir detalhes do chamado #${mockInfo.id}: ${mockInfo.titulo}, solicitante ${mockInfo.nome}, status ${statusInfo.nome}`}
+                    className="flex min-w-0 flex-1 items-center py-2 bg-debug/0 rounded-lg focus-visible:outline-2 focus-visible:outline-accent"
                     onClick={() => setMostrarChamado(!mostrarChamado)}
+                    onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault()
+                            setMostrarChamado(!mostrarChamado)
+                        }
+                    }}
                 >
 
                     <div className="min-w-0 flex-1 border-r-2 border-borda/30 px-3">
@@ -245,6 +293,8 @@ const ChamadoBullet = ({
 
                 <span
                     id="ChamadoStatus"
+                    title={statusInfo.nome}
+                    aria-label={`Status: ${statusInfo.nome}`}
                     className={`
                         h-6 w-6 shrink-0 rounded-full
                         bg-${statusInfo.cor}
@@ -368,8 +418,8 @@ const ChamadoBullet = ({
                         {mockInfo.status == 3 && (
                             <button
                                 type="button"
-                                className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-pri shadow-[0px_4px_0px_0px_#740510] transition-all duration-150 hover:scale-[1.02] active:scale-[0.98]"
-                                onClick={deletarChamado}
+                                className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-4 font-medium text-pri shadow-[0px_4px_0px_0px_#740510] transition-all duration-150 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pri"
+                                onClick={confirmarRecusaChamado}
                             >
                                 <X size={18} />
                                 Recusar

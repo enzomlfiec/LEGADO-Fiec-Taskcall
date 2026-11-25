@@ -39,8 +39,18 @@ function InfoUsuario({ collapsed, setCollapsed }) {
                     </div>
 
                     <section className="w-full flex flex-col sm:flex-row items-center sm:items-center gap-6 bg-fundo-medio/80 border-2 border-borda/30 rounded-3xl p-6 shadow-lg shadow-black/20 transition-all duration-300 hover:brightness-110">
-                        <div className="flex shrink-0 items-center justify-center w-32 h-32 rounded-full bg-fundo-medio border-2 hover:brightness-150 transition-all duration-300 cursor-pointer p-2 border-borda shadow-lg"
+                        <div
+                            role="button"
+                            tabIndex={0}
+                            aria-label="Ampliar foto do perfil"
+                            className="flex shrink-0 items-center justify-center w-32 h-32 rounded-full bg-fundo-medio border-2 hover:brightness-150 transition-all duration-300 cursor-pointer p-2 border-borda shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                             onClick={(() => { setFloating(true) })}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                    e.preventDefault();
+                                    setFloating(true);
+                                }
+                            }}
                         >
                             <img
                                 className=" shrink-0 rounded-full transition-opacity"
@@ -126,26 +136,24 @@ function InfoUsuario({ collapsed, setCollapsed }) {
                         </article>
                     </section>
 
-                    <button
-                        type="button"
-                        className="group w-full flex items-center  justify-between gap-5 mt-5 p-5 text-left bg-fundo-medio/80 border-2 border-borda/30 rounded-3xl text-pri cursor-pointer transition-all duration-300 hover:brightness-125 hover:border-borda/60"
+                    <Link
+                        to="/configuracoes"
+                        className="group w-full flex items-center justify-between gap-5 mt-5 p-5 text-left bg-fundo-medio/80 border-2 border-borda/30 rounded-3xl text-pri cursor-pointer transition-all duration-300 hover:brightness-125 hover:border-borda/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                        <Link to="/configuracoes">
-                            <div className="flex flex-row gap-5">
+                        <div className="flex flex-row gap-5">
 
-                                <div className="flex items-center justify-center w-12 h-12 shrink-0 rounded-xl bg-accent transition-all duration-300 group-hover:opacity-50">
-                                    <Settings className="w-7 h-7 transition-transform duration-300 group-hover:rotate-90" />
-                                </div>
-                                <div className="flex flex-col flex-1">
-                                    <span className="text-lg font-bold">Configurações</span>
-                                    <span className="text-sec text-sm">
-                                        Ajuste suas configurações de conta e sistema.
-                                    </span>
-                                </div>
+                            <div className="flex items-center justify-center w-12 h-12 shrink-0 rounded-xl bg-accent transition-all duration-300 group-hover:opacity-50">
+                                <Settings className="w-7 h-7 transition-transform duration-300 group-hover:rotate-90" />
                             </div>
-                        </Link>
+                            <div className="flex flex-col flex-1">
+                                <span className="text-lg font-bold">Configurações</span>
+                                <span className="text-sec text-sm">
+                                    Ajuste suas configurações de conta e sistema.
+                                </span>
+                            </div>
+                        </div>
                         <ChevronRight className="w-7 h-7 text-borda transition-all duration-300 group-hover:text-pri group-hover:translate-x-1" />
-                    </button>
+                    </Link>
                 </main>
             </div >
             <div

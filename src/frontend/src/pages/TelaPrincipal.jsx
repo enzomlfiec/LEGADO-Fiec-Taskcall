@@ -78,7 +78,7 @@ const TelaPrincipal = ({ collapsed, setCollapsed }) => {
 
                         <div className="relative w-full flex flex-col items-center">
                             <div className=" relative w-full h-105 sm:h-115 md:h-125 lg:h-[30vw] lg:max-h-125 overflow-hidden ">
-                                <div draggable={false} className="select-none flex flex-col gap-3 w-full pointer-events-none">
+                                <div draggable={false} inert aria-hidden="true" className="select-none flex flex-col gap-3 w-full pointer-events-none">
                                     {
                                         Array.from({ length: 12 }).map((_, index) => (
                                             <ChamadoBullet

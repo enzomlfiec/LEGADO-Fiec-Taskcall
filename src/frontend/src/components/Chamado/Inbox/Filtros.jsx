@@ -34,7 +34,7 @@ const Filtros = ({ filtrosSelecionados, setFiltrosSelecionados }) => {
     <div className="w-full flex flex-col px-4 text-pri">
 
       {/*Abrir e fechar o Filtro*/}
-      <button onClick={() => setAberto(!aberto)} className="w-full flex items-center justify-between py-2 mb-4 border-b border-borda/30 cursor-pointer hover:opacity-80 transition-opacity">
+      <button type="button" aria-expanded={aberto} onClick={() => setAberto(!aberto)} className="w-full flex items-center justify-between py-2 mb-4 border-b border-borda/30 cursor-pointer hover:opacity-80 transition-opacity focus-visible:outline-2 focus-visible:outline-accent rounded">
 
         <div className="flex-1 h-0.5 bg-borda/30 rounded-2xl"></div>
 
@@ -72,7 +72,7 @@ const Filtros = ({ filtrosSelecionados, setFiltrosSelecionados }) => {
                   ? filtrosSelecionados.length === 0 : filtrosSelecionados.includes(item.id)
               }
               onChange={() => handleFiltros(item.id)}
-              className="w-5 h-5 border-2 checkbox rounded border-borda/60 text-accent focus:ring-0 cursor-pointer stroke-sec-verde" />
+              className="w-5 h-5 border-2 checkbox rounded border-borda/60 text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer stroke-sec-verde" />
             {item.label}
           </label>
         ))}

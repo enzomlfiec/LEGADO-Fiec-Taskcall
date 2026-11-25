@@ -185,22 +185,21 @@ const Inbox = ({ collapsed, setCollapsed }) => {
     });
 
     return (
-        <div className="flex flex-col-reverse lg:flex-row z-10 h-screen w-screen bg-fundo-fundo bg-cover bg-center items-stretch overflow-hidden">
+        <div className="flex flex-col-reverse lg:flex-row z-10 min-h-screen lg:h-screen w-screen bg-fundo-fundo bg-cover bg-center items-stretch overflow-y-auto lg:overflow-hidden">
             <SideBar collapsed={collapsed} setCollapsed={setCollapsed} />
 
             <div
-                className={`w-full lg:w-auto h-1/2 lg:h-full ${!collapsed ? "lg:ml-20" : "lg:ml-0 scroll"
+                className={`w-full lg:w-auto min-h-[40vh] max-h-[50vh] lg:max-h-none lg:h-full ${!collapsed ? "lg:ml-20" : "lg:ml-0 scroll"
                     } transition-all duration-300 shrink-0`}
             >
                 <aside className="w-full lg:ml-5 h-full lg:max-w-sm bg-fundo-fundo border-b lg:border-b-0 lg:border-r border-borda lg:rounded-r-3xl flex flex-col items-center py-4 lg:py-8 gap-4 overflow-y-auto">
-                    <Link to="/inbox/criacaochamado" className="w-full px-5">
+                    <Link to="/inbox/criacaochamado" className="w-full px-5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                         <div className="flex w-full justify-center items-center">
-                            <button
-                                type="button"
-                                className="w-full h-12 lg:h-15 bg-accent px-6 rounded-lg shadow-[0px_4px_0px_0px_#740510] lg:shadow-[0px_6px_0px_0px_#740510] transition-transform duration-150 cursor-pointer hover:scale-102 active:scale-98 text-pri text-xl lg:text-2xl font-bold"
+                            <span
+                                className="flex items-center justify-center w-full h-12 lg:h-15 bg-accent px-6 rounded-lg shadow-[0px_4px_0px_0px_#740510] lg:shadow-[0px_6px_0px_0px_#740510] transition-transform duration-150 cursor-pointer hover:scale-102 active:scale-98 text-pri text-xl lg:text-2xl font-bold"
                             >
                                 Escrever
-                            </button>
+                            </span>
                         </div>
                     </Link>
 
@@ -273,7 +272,7 @@ const Inbox = ({ collapsed, setCollapsed }) => {
                                         </div>
                                         <input
                                             id={`filtro-${campo}`}
-                                            className="w-full rounded-xl border border-borda/30 bg-fundo-fundo px-4 py-3 text-base text-pri placeholder:text-pri/40 focus:border-accent focus:outline-none"
+                                            className="w-full rounded-xl border border-borda/30 bg-fundo-fundo px-4 py-3 text-base text-pri placeholder:text-pri/40 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-accent"
                                             type="text"
                                             placeholder={filtro.placeholder}
                                             value={buscas[campo] ?? ""}
@@ -326,7 +325,7 @@ const Inbox = ({ collapsed, setCollapsed }) => {
                 </aside>
             </div>
 
-            <div className="flex flex-col h-1/2 lg:h-screen flex-1 px-4 lg:px-10 overflow-hidden">
+            <div className="flex flex-col min-h-[60vh] lg:h-screen flex-1 px-4 lg:px-10 overflow-hidden">
                 <div className="flex flex-col w-full lg:w-[70%] items-center my-2 lg:mb-10">
                     <header className="flex flex-row items-center justify-between w-full">
                         <LayoutUsuario />
@@ -379,21 +378,33 @@ const Inbox = ({ collapsed, setCollapsed }) => {
                         <span className="h-6 w-6 shrink-0" />
                     </div>
 
+                    <div role="status" aria-live="polite" className="sr-only">
+                        {chamadosOrdenados.length === 0
+                            ? "Nenhum chamado encontrado com os filtros aplicados."
+                            : `${chamadosOrdenados.length} ${chamadosOrdenados.length === 1 ? "chamado encontrado" : "chamados encontrados"}.`}
+                    </div>
+
                     <div
                         id="div-chamados"
                         className="scroll flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pb-4"
                     >
-                        {chamadosOrdenados.map((item) => (
-                            <ChamadoBullet
-                                key={item.id}
-                                index={chamados.indexOf(item)}
-                                mockInfo={item}
-                                mockChamados={chamados}
-                                setChamados={setChamados}
-                                checkedInboxes={checkedInboxes}
-                                setCheckedInboxes={setCheckedInboxes}
-                            />
-                        ))}
+                        {chamadosOrdenados.length === 0 ? (
+                            <p className="py-8 text-center text-sec">
+                                Nenhum chamado encontrado para os filtros selecionados.
+                            </p>
+                        ) : (
+                            chamadosOrdenados.map((item) => (
+                                <ChamadoBullet
+                                    key={item.id}
+                                    index={chamados.indexOf(item)}
+                                    mockInfo={item}
+                                    mockChamados={chamados}
+                                    setChamados={setChamados}
+                                    checkedInboxes={checkedInboxes}
+                                    setCheckedInboxes={setCheckedInboxes}
+                                />
+                            ))
+                        )}
                     </div>
                 </div>
             </div>

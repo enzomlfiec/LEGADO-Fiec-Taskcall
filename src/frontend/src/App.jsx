@@ -15,7 +15,11 @@ import { Routes, Route } from "react-router-dom";
 import CriacaoChamado from "./components/Chamado/Inbox/CriacaoChamado";
 
 function App() {
-  const [simpleAnims, setSimpleAnims] = React.useState(() => ELSD.read("simpleAnims", "false"));
+  const [simpleAnims, setSimpleAnims] = React.useState(() => {
+    const val = ELSD.read("simpleAnims", false);
+    return val === true || val === "true";
+  });
+  const [fontSize, setFontSize] = React.useState(() => ELSD.read("fontSize", "default"));
   const [corTema, setCorTema] = React.useState(() => ELSD.read("corTema", "system"));
   const [collapsed, setCollapsed] = React.useState(false);
 
@@ -31,17 +35,36 @@ function App() {
     }
   }, [isClaro]);
 
+  // Atualiza tamanho de fonte global no <html>
+  React.useEffect(() => {
+    document.documentElement.classList.remove("font-small", "font-default", "font-large");
+    const fontClass = fontSize === "small" ? "font-small" : fontSize === "large" ? "font-large" : "font-default";
+    document.documentElement.classList.add(fontClass);
+  }, [fontSize]);
+
+  // Atualiza classe de redução de animações no <html>
+  React.useEffect(() => {
+    if (simpleAnims) {
+      document.documentElement.classList.add("reduce-motion");
+    } else {
+      document.documentElement.classList.remove("reduce-motion");
+    }
+  }, [simpleAnims]);
+
   // Sincroniza caso o localStorage mude em outra aba/janela
   React.useEffect(() => {
     const handleStorage = () => {
       setCorTema(ELSD.read("corTema", "system"));
+      const anims = ELSD.read("simpleAnims", false);
+      setSimpleAnims(anims === true || anims === "true");
+      setFontSize(ELSD.read("fontSize", "default"));
     };
     window.addEventListener("storage", handleStorage);
     return () => window.removeEventListener("storage", handleStorage);
   }, []);
 
   return (
-    <div className={`${isClaro ? "claro scheme-light" : "scheme-dark"} min-h-screen ${simpleAnims ? "**:duration-0 **:transition-none" : ""}`}>
+    <div className={`${isClaro ? "claro scheme-light" : "scheme-dark"} min-h-screen ${simpleAnims ? "reduce-motion **:duration-0 **:transition-none" : ""}`}>
       {
         <Routes>
 
@@ -70,6 +93,10 @@ function App() {
             setCollapsed={setCollapsed}
             corTema={corTema}
             setCorTema={setCorTema}
+            simpleAnims={simpleAnims}
+            setSimpleAnims={setSimpleAnims}
+            fontSize={fontSize}
+            setFontSize={setFontSize}
           />} />
 
           <Route path="*" element={<PageNotFound />} />
