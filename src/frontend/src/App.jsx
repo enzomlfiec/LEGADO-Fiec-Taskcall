@@ -68,7 +68,7 @@ function App() {
       {
         <Routes>
 
-          <Route path="/" element={<FakeLayers />} />
+          <Route path="/" element={<Login />} />
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
 

@@ -11,33 +11,32 @@ const TelaPrincipal = ({ collapsed, setCollapsed }) => {
     const navigate = useNavigate();
 
     return (
-        <>
-            <div className=" flex z-10 min-h-screen w-full bg-login bg-cover bg-center justify-center items-stretch overflow-x-hidden overflow-y-auto lg:overflow-y-hidden">
-                <SideBar
-                    collapsed={collapsed}
-                    setCollapsed={setCollapsed}
-                />
+        <div className="flex z-10 min-h-screen w-full bg-login bg-cover bg-center justify-center items-stretch overflow-x-hidden overflow-y-auto">
+            <SideBar collapsed={collapsed} setCollapsed={setCollapsed} />
 
-                <div className={`${!collapsed ? "ml-16 sm:ml-20" : "ml-0"} w-full min-w-0 transition-all duration-300 px-2 sm:px-4`}>
-
-                    <header className="flex flex-col gap-2 w-full m-1">
+            <main
+                className={`${
+                    !collapsed ? "md:ml-20" : "md:ml-0"
+                } w-full min-w-0 transition-all duration-300 px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-24 md:pb-8`}
+            >
+                <div className="flex flex-col gap-3 w-full max-w-7xl mx-auto">
+                    <header className="flex flex-col gap-3 w-full">
                         <LayoutUsuario />
 
-                        <div className="flex flex-row text-pri text-lg justify-center items-center px-1 gap-2">
-                            <div className="flex h-0.5 flex-1 max-w-50 bg-borda rounded-2xl"></div>
-                            Resumo Chamados
-                            <div className="flex h-0.5 flex-1 max-w-50 bg-borda rounded-3xl"></div>
+                        <div className="flex flex-row text-pri text-base sm:text-lg font-semibold justify-center items-center px-1 gap-3 mt-1">
+                            <div className="flex h-0.5 flex-1 max-w-50 bg-borda/60 rounded-2xl" />
+                            <span className="whitespace-nowrap">Resumo Chamados</span>
+                            <div className="flex h-0.5 flex-1 max-w-50 bg-borda/60 rounded-3xl" />
                         </div>
 
-                        <article className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 p-5 gap-2 sm:gap-3 w-full">
-
+                        <article className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 py-2 gap-3 sm:gap-4 w-full">
                             {/* Chamados não visualizados */}
                             <ChamadosResumos
                                 statusChamados={{
                                     texto: "Chamados não visualizados",
                                     cor: "sec-amarelo",
                                     icone: MessageCircleWarning,
-                                    porcentagem: 25
+                                    porcentagem: 25,
                                 }}
                             />
 
@@ -47,7 +46,7 @@ const TelaPrincipal = ({ collapsed, setCollapsed }) => {
                                     texto: "Chamados em progresso",
                                     cor: "sec-azul",
                                     icone: Clock4,
-                                    porcentagem: 50
+                                    porcentagem: 50,
                                 }}
                             />
 
@@ -57,7 +56,7 @@ const TelaPrincipal = ({ collapsed, setCollapsed }) => {
                                     texto: "Chamados emergenciais",
                                     cor: "sec-vermelho",
                                     icone: TriangleAlert,
-                                    porcentagem: 25
+                                    porcentagem: 25,
                                 }}
                             />
 
@@ -67,43 +66,50 @@ const TelaPrincipal = ({ collapsed, setCollapsed }) => {
                                     texto: "Chamados em análise",
                                     cor: "borda",
                                     icone: CircleEllipsis,
-                                    porcentagem: 0
-                                }} />
+                                    porcentagem: 0,
+                                }}
+                            />
                         </article>
-                            <div className="flex flex-row text-pri text-lg justify-center items-center px-1 gap-2 mb-6.5 mt-2">
-                            <div className="flex h-0.5 flex-1 max-w-50 bg-borda rounded-2xl"></div>
-                            Inbox Recente
-                            <div className="flex h-0.5 flex-1 max-w-50 bg-borda rounded-3xl"></div>
-                        </div>
+                    </header>
 
-                        <div className="relative w-full flex flex-col items-center">
-                            <div className=" relative w-full h-105 sm:h-115 md:h-125 lg:h-[30vw] lg:max-h-125 overflow-hidden ">
-                                <div draggable={false} inert aria-hidden="true" className="select-none flex flex-col gap-3 w-full pointer-events-none">
-                                    {
-                                        Array.from({ length: 12 }).map((_, index) => (
-                                            <ChamadoBullet
-                                                key={index}
-                                                index={index}
-                                                mockInfo={mockChamados[index]}
-                                            />
-                                        ))}
-                                </div>
+                    <div className="flex flex-row text-pri text-base sm:text-lg font-semibold justify-center items-center px-1 gap-3 my-2">
+                        <div className="flex h-0.5 flex-1 max-w-50 bg-borda/60 rounded-2xl" />
+                        <span className="whitespace-nowrap">Inbox Recente</span>
+                        <div className="flex h-0.5 flex-1 max-w-50 bg-borda/60 rounded-3xl" />
+                    </div>
 
-                                {/* Sombra da prévia */}
-                                <div className=" absolute bottom-0 left-0 right-0 h-40 bg-linear-to-t from-fundo-fundo via-fundo-fundo/80 to-transparent pointer-events-none"></div>
+                    <section aria-label="Prévia de chamados recentes" className="relative w-full flex flex-col items-center">
+                        <div className="relative w-full h-76 sm:h-96 lg:h-[27rem] overflow-hidden rounded-2xl">
+                            <div
+                                draggable={false}
+                                inert
+                                aria-hidden="true"
+                                className="select-none flex flex-col gap-2.5 sm:gap-3 w-full pointer-events-none"
+                            >
+                                {mockChamados.slice(0, 12).map((chamado, index) => (
+                                    <ChamadoBullet
+                                        key={chamado.id ?? index}
+                                        index={index}
+                                        mockInfo={chamado}
+                                    />
+                                ))}
                             </div>
 
-                            <button
-                                onClick={() => navigate("/inbox")}
-                                className=" text-pri botao bg-accent w-32 pt-2 pb-5 text-center transition-all hover:brightness-70 duration-500 -mt-8.75  z-10 "
-                            >
-                                Ver tudo
-                            </button>
+                            {/* Sombra da prévia */}
+                            <div className="absolute bottom-0 left-0 right-0 h-32 sm:h-40 bg-linear-to-t from-fundo-fundo via-fundo-fundo/85 to-transparent pointer-events-none" />
                         </div>
-                    </header>
+
+                        <button
+                            type="button"
+                            onClick={() => navigate("/inbox")}
+                            className="text-white font-bold botao bg-accent px-6 text-center transition-all hover:brightness-90 duration-300 -mt-6 z-10 mb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pri"
+                        >
+                            Ver tudo
+                        </button>
+                    </section>
                 </div>
-            </div>
-        </>
+            </main>
+        </div>
     );
 };
 

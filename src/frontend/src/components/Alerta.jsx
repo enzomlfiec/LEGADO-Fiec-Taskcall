@@ -1,17 +1,15 @@
-import Swal from 'sweetalert2'
 import userInfo from '../assets/scripts/userInfo'
+import { alertaSucesso } from '../utils/alertaSite'
 
-const Alerta = () =>{
+const Alerta = () => {
     const nome = userInfo.name
     const cargo = userInfo.cargo
     const uid = userInfo.uid
-    
-    Swal.fire({
-      title: `Olá, ${nome}`,
-      html: `Cargo: ${cargo}<br><br>
-      UID: ${uid}`,
-      icon: "success",
-      confirmButtonText: "Continuar",
+
+    return alertaSucesso({
+        title: `Olá, ${nome}`,
+        html: `Cargo: ${cargo}<br><br>UID: ${uid}`,
+        confirmButtonText: "Continuar",
     })
 }
 
